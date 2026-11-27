@@ -1,7 +1,7 @@
 """Stage 2: learn behavior in imagination, actor and critic on the frozen world model (Sec. 3.3).
 
-    python train_generation.py --config configs/behavior.yaml --dataset zara1 \\
-        --world-model checkpoints/zara1_prediction.pth
+    python scripts/train_generation.py --config configs/behavior.yaml --dataset zara1 \\
+        --world-model weights/zara1_prediction.pth
 """
 import argparse
 import dataclasses
@@ -9,11 +9,14 @@ import os
 
 import numpy as np
 
-from ctrl_cwm import cli
-from ctrl_cwm import config as C
-from ctrl_cwm.models import CtrlCWM, load_checkpoint
-from ctrl_cwm.simulation import crowdes
-from ctrl_cwm.training.stage2 import BehaviorConfig, BehaviorLearner
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from ctrl_cwm import cli  # noqa: E402
+from ctrl_cwm import config as C  # noqa: E402
+from ctrl_cwm.models import CtrlCWM, load_checkpoint  # noqa: E402
+from ctrl_cwm.simulation import crowdes  # noqa: E402
+from ctrl_cwm.training.stage2 import BehaviorConfig, BehaviorLearner  # noqa: E402
 
 
 def main():
@@ -23,7 +26,7 @@ def main():
     p.add_argument("--width", type=float, default=0.25)
     p.add_argument("--crowdes-root", default=None)
     p.add_argument("--data-root", default=None)
-    p.add_argument("--out", default="checkpoints")
+    p.add_argument("--out", default="weights")
     p.add_argument("--grid", type=int, default=192)
     p.add_argument("--sig", type=float, default=5.0)
     p.add_argument("--seed", type=int, default=0)

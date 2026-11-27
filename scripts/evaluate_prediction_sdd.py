@@ -1,6 +1,6 @@
 """SDD prediction on the standard reference split (sdd_test.pkl); data/sdd_ref_scenes.json gives each window's scene.
 
-    python eval_prediction_sdd.py --checkpoint checkpoints/sdd_prediction.pth --ref sdd_test.pkl --rot 0 15 -15 30 -30 --flip
+    python scripts/evaluate_prediction_sdd.py --checkpoint weights/sdd_prediction.pth --ref sdd_test.pkl --rot 0 15 -15 30 -30 --flip
 """
 import argparse
 import json
@@ -10,12 +10,15 @@ import pickle
 import numpy as np
 import torch
 
-from ctrl_cwm import cli
-from ctrl_cwm import config as C
-from ctrl_cwm.data.grid import grid2meter, heatmaps, meter2grid, scene_grid
-from ctrl_cwm.data.prediction import render_ctx
-from ctrl_cwm.evaluation.prediction import best_of_k, goal_probability, parse_transforms, ttst_goals, vanilla_goals
-from ctrl_cwm.models import load_checkpoint
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from ctrl_cwm import cli  # noqa: E402
+from ctrl_cwm import config as C  # noqa: E402
+from ctrl_cwm.data.grid import grid2meter, heatmaps, meter2grid, scene_grid  # noqa: E402
+from ctrl_cwm.data.prediction import render_ctx  # noqa: E402
+from ctrl_cwm.evaluation.prediction import best_of_k, goal_probability, parse_transforms, ttst_goals, vanilla_goals  # noqa: E402
+from ctrl_cwm.models import load_checkpoint  # noqa: E402
 
 
 @torch.no_grad()

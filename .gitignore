@@ -5,7 +5,6 @@ __pycache__/
 .DS_Store
 
 # data, outputs and weights
-checkpoints/
 output/
 data/datasets/
 *.pth
@@ -13,3 +12,5 @@ data/datasets/
 *.pkl
 *.npy
 *.npz
+weights/*
+!weights/README.md

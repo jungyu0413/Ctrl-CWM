@@ -22,7 +22,7 @@
 </p>
 
 <div align="center">
-  <br><img src="img/ctrlcwm-teaser.png" width="100%">
+  <br><img src="assets/ctrlcwm-teaser.png" width="100%">
   <br><em>Human dynamics learned from real-world pedestrian video (left) are used for continuous crowd generation (center) and run-time crowd control (right), including how pedestrians respond to a moving robot. Characters are rendered in CARLA on the generated trajectories.</em>
 </div>
 
@@ -48,7 +48,7 @@ Ctrl-CWM consistently produces the socially acceptable pedestrian responses acco
 ## 🧭 Method
 
 <div align="center">
-  <img src="img/ctrlcwm-overview.png" width="100%">
+  <img src="assets/ctrlcwm-overview.png" width="100%">
   <br><em>Trajectory prediction pretrains the crowd representation module ϕ<sub>rep</sub>, which is then frozen. The actor ϕ<sub>actor</sub> generates imagined crowd trajectories through repeated explicit state updates, the critic ϕ<sub>critic</sub> learns to rank candidate rollouts using trajectory-derived supervision, and the planner combines critic scores with user-defined spatial costs (J<sub>k</sub> = q<sub>k</sub> − λ<sub>user</sub> c<sub>k</sub>) for run-time control.</em>
 </div>
 
@@ -159,8 +159,8 @@ export CROWDES_ROOT=$PWD/Crowd-Behavior-Generation
 maps (walkable area, segmentation, homography) are included in `data/maps/eth-ucy/`. SDD and GCS are built with
 
 ```bash
-python tools/prepare_data.py sdd
-python tools/prepare_data.py gcs
+python scripts/prepare_data.py sdd
+python scripts/prepare_data.py gcs
 python tools/build_gcs_fixed.py      # GCS generation uses the dataset name gcs_fixed
 ```
 
@@ -171,14 +171,14 @@ python tools/build_gcs_fixed.py      # GCS generation uses the dataset name gcs_
 **Stage 1. World model from prediction:**
 
 ```bash
-python train_prediction.py --config configs/prediction.yaml --dataset zara1 --width 0.25
+python scripts/train_prediction.py --config configs/prediction.yaml --dataset zara1 --width 0.25
 ```
 
 **Stage 2. Actor and critic on the frozen world model:**
 
 ```bash
-python train_generation.py --config configs/behavior.yaml --dataset zara1 \
-    --world-model checkpoints/zara1_prediction.pth
+python scripts/train_generation.py --config configs/behavior.yaml --dataset zara1 \
+    --world-model weights/zara1_prediction.pth
 ```
 
 Hyperparameters are in [`configs/`](configs).
@@ -189,10 +189,10 @@ Hyperparameters are in [`configs/`](configs).
 
 ```bash
 # crowd generation
-python generate.py --config configs/generation.yaml --dataset zara1 --checkpoint checkpoints/zara1_ctrlcwm.pth
+python scripts/generate.py --config configs/generation.yaml --dataset zara1 --checkpoint weights/zara1_ctrlcwm.pth
 
 # run-time avoidance control and its compliance
-python generate.py --config configs/avoid.yaml --dataset zara1 --checkpoint checkpoints/zara1_ctrlcwm.pth \
+python scripts/generate.py --config configs/avoid.yaml --dataset zara1 --checkpoint weights/zara1_ctrlcwm.pth \
     --avoid 83,123,25 --tag avoid
 python tools/score_control.py --gen-dir output/generated/zara1 --scene crowds_zara01 \
     --cmd-tag avoid --free-tag ctrlcwm --region 83,123,25 --to-grid 576,720,192
@@ -204,11 +204,11 @@ python tools/score_control.py --gen-dir output/generated/zara1 --scene crowds_za
 **Prediction.**
 
 ```bash
-python eval_prediction.py --dataset zara1 --checkpoint checkpoints/zara1_prediction.pth --rot 0 15 -15 30 -30 --flip
-python eval_prediction_sdd.py --checkpoint checkpoints/sdd_prediction.pth --ref sdd_test.pkl --rot 0 15 -15 30 -30 --flip
+python scripts/evaluate_prediction.py --dataset zara1 --checkpoint weights/zara1_prediction.pth --rot 0 15 -15 30 -30 --flip
+python scripts/evaluate_prediction_sdd.py --checkpoint weights/sdd_prediction.pth --ref sdd_test.pkl --rot 0 15 -15 30 -30 --flip
 ```
 
-**Pretrained weights** will be released on the [release page](https://github.com/jungyu0413/Ctrl-CWM/releases).
+**Pretrained weights** will be released on the [release page](https://github.com/jungyu0413/Ctrl-CWM/releases); place them under `weights/` (see [weights/README.md](weights/README.md)).
 
 <br>
 
@@ -226,11 +226,12 @@ Ctrl-CWM/
 │   ├── planning/      # CEM planner and user costs
 │   ├── simulation/    # Ctrl-CWM simulator, CrowdES interface
 │   └── evaluation/    # prediction metrics
-├── train_prediction.py   train_generation.py   generate.py
-├── eval_prediction.py    eval_prediction_sdd.py
+├── scripts/           # prepare_data → train_prediction → train_generation → generate, evaluate_prediction
 ├── configs/           # prediction, behavior, generation, avoid
-├── tools/             # data preparation, CrowdES baseline, rollout and control scoring
+├── tools/             # GCS split, CrowdES baseline, rollout and control scoring
 ├── data/              # ETH-UCY scene maps
+├── weights/           # checkpoints (weights/README.md)
+├── assets/            # README figures
 └── docs/              # project page
 ```
 

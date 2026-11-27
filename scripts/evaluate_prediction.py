@@ -1,16 +1,20 @@
 """Prediction heads: best-of-20 minADE / minFDE (Appendix E).
 
-    python eval_prediction.py --dataset zara1 --checkpoint checkpoints/zara1_prediction.pth --rot 0 15 -15 30 -30 --flip
+    python scripts/evaluate_prediction.py --dataset zara1 --checkpoint weights/zara1_prediction.pth --rot 0 15 -15 30 -30 --flip
 """
 import argparse
 
 import torch
 
-from ctrl_cwm import cli
-from ctrl_cwm import config as C
-from ctrl_cwm.data.prediction import build, grid_to_native, test_loader
-from ctrl_cwm.evaluation.prediction import best_of_k, goal_probability, parse_transforms, ttst_goals, vanilla_goals
-from ctrl_cwm.models import load_checkpoint
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from ctrl_cwm import cli  # noqa: E402
+from ctrl_cwm import config as C  # noqa: E402
+from ctrl_cwm.data.prediction import build, grid_to_native, test_loader  # noqa: E402
+from ctrl_cwm.evaluation.prediction import best_of_k, goal_probability, parse_transforms, ttst_goals, vanilla_goals  # noqa: E402
+from ctrl_cwm.models import load_checkpoint  # noqa: E402
 
 
 @torch.no_grad()

@@ -1,7 +1,7 @@
 """Crowd generation and run-time control in the CrowdES protocol (Sec. 3.4).
 
-    python generate.py --config configs/generation.yaml --dataset zara1 --checkpoint checkpoints/zara1_ctrlcwm.pth
-    python generate.py --config configs/generation.yaml --dataset zara1 --checkpoint ... \\
+    python scripts/generate.py --config configs/generation.yaml --dataset zara1 --checkpoint weights/zara1_ctrlcwm.pth
+    python scripts/generate.py --config configs/generation.yaml --dataset zara1 --checkpoint ... \\
         --avoid 83,123,25 --w-user 25 --tag avoid
 """
 import argparse
@@ -11,11 +11,14 @@ import os
 import numpy as np
 import torch
 
-from ctrl_cwm import cli
-from ctrl_cwm import config as C
-from ctrl_cwm.models import load_checkpoint
-from ctrl_cwm.planning import CEMPlanner, PlannerConfig, UserCost
-from ctrl_cwm.simulation import crowdes
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from ctrl_cwm import cli  # noqa: E402
+from ctrl_cwm import config as C  # noqa: E402
+from ctrl_cwm.models import load_checkpoint  # noqa: E402
+from ctrl_cwm.planning import CEMPlanner, PlannerConfig, UserCost  # noqa: E402
+from ctrl_cwm.simulation import crowdes  # noqa: E402
 
 
 def average(results):

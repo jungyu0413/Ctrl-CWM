@@ -1,6 +1,6 @@
 """Build SDD and GCS maps and 2.5 Hz prediction splits from the CrowdES preprocessed release.
 
-    python tools/prepare_data.py sdd --crowdes-root /path/to/Crowd-Behavior-Generation
+    python scripts/prepare_data.py sdd --crowdes-root /path/to/Crowd-Behavior-Generation
 """
 import argparse
 import os

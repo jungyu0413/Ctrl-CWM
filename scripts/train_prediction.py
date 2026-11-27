@@ -1,6 +1,6 @@
 """Stage 1: learn the world model from trajectory prediction (Sec. 3.2).
 
-    python train_prediction.py --config configs/prediction.yaml --dataset zara1 --width 0.25
+    python scripts/train_prediction.py --config configs/prediction.yaml --dataset zara1 --width 0.25
 """
 import argparse
 import os
@@ -8,18 +8,21 @@ import time
 
 import torch
 
-from ctrl_cwm import cli
-from ctrl_cwm import config as C
-from ctrl_cwm.data.prediction import loaders
-from ctrl_cwm.models import CtrlCWM, save_checkpoint
-from ctrl_cwm.training.stage1 import evaluate, train_epoch
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from ctrl_cwm import cli  # noqa: E402
+from ctrl_cwm import config as C  # noqa: E402
+from ctrl_cwm.data.prediction import loaders  # noqa: E402
+from ctrl_cwm.models import CtrlCWM, save_checkpoint  # noqa: E402
+from ctrl_cwm.training.stage1 import evaluate, train_epoch  # noqa: E402
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--dataset", required=True)
     p.add_argument("--data-root", default=None)
-    p.add_argument("--out", default="checkpoints")
+    p.add_argument("--out", default="weights")
     p.add_argument("--width", type=float, default=1.0)
     p.add_argument("--no-interaction", action="store_true")
     p.add_argument("--grid", type=int, default=192)
