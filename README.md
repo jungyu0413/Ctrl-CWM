@@ -16,33 +16,31 @@
   <a href="https://jungyu0413.github.io/Ctrl-CWM/"><strong><code>Project Page</code></strong></a>
   <a href="https://arxiv.org/abs/2610.09438"><strong><code>arXiv</code></strong></a>
   <a href="https://github.com/jungyu0413/Ctrl-CWM"><strong><code>Source Code</code></strong></a>
+  <a href="https://jungyu0413.github.io/Ctrl-CWM/#video"><strong><code>Video</code></strong></a>
   <a href="#-citation"><strong><code>Citation</code></strong></a>
 </p>
 
 <div align="center">
   <br><img src="img/ctrlcwm-teaser.png" width="100%">
-  <br><em>Human dynamics learned from real-world pedestrian video (left) drive continuous crowd generation (center) and run-time crowd control (right). User-defined objectives can be introduced at run time without retraining the model.</em>
+  <br><em>Human dynamics learned from real-world pedestrian video (left) are used for continuous crowd generation (center) and run-time crowd control (right), including how pedestrians respond to a moving robot. Characters are rendered in CARLA on the generated trajectories.</em>
 </div>
 
 <br>
 
 ## 📝 Abstract
 
-Crowd simulation plays a central role in robot navigation, autonomous driving, and urban planning. For these
-applications, realistic simulation requires crowds to adapt their behavior to environmental changes and user
-objectives. However, existing methods that rely on predefined control settings have limited flexibility in
-accommodating new user-specified objectives. To address this limitation, we propose **Ctrl-CWM**, a multi-agent
-Controllable Crowd World Model that integrates crowd generation and run-time control. Our key
-idea is to adapt the world-model principle of planning using imagined futures to crowd simulation. To this end,
-Ctrl-CWM consists of an encoder that learns a representation of human motion dynamics, an actor that proposes
-pedestrian displacements, a critic that evaluates imagined crowd trajectories, and a planner that selects actions.
-We first learn human motion dynamics through trajectory prediction on real-world pedestrian videos and then freeze
-the encoder to preserve them. Using this representation, the actor generates imagined crowd trajectories through
-repeated state updates, and the planner combines the critic's scores with user costs to select actions. Repeated
-planning advances the simulated crowd, while additional user costs introduce new control objectives without
-retraining. We extensively evaluate crowd generation under varied agent arrival conditions and run-time control
-across avoidance and attraction scenarios. Ctrl-CWM outperforms the state-of-the-art method on most crowd realism
-and collision metrics, and adapts crowd behaviors to user-specified objectives introduced during simulation.
+When a robot approaches or an obstacle blocks the way, pedestrians may change their paths in real time. Therefore,
+crowd simulators should reproduce realistic human motion and allow pedestrian paths to be changed during simulation.
+However, existing methods offer limited flexibility for run-time crowd control. In this paper, we propose
+**Ctrl-CWM**, a multi-agent Controllable Crowd World Model that integrates continuous crowd trajectory generation
+with run-time control. Our key idea is to combine world-model planning with a motion representation learned by
+predicting pedestrian trajectories annotated in real-world videos. We simulate crowd movements under candidate
+actions, evaluate each pedestrian's motion with a learned critic, and select actions to guide pedestrians away from
+obstacles or toward target locations. Users can update these control objectives during simulation without
+retraining. We assess the crowd generation in various pedestrian entry patterns and the run-time control through
+avoidance and attraction tasks. Ctrl-CWM outperforms baseline simulators on most generation metrics and achieves
+higher control compliance. Furthermore, in robot navigation simulations with three fixed navigation methods,
+Ctrl-CWM consistently produces the socially acceptable pedestrian responses according to the robot's motions.
 
 <br>
 
@@ -50,59 +48,91 @@ and collision metrics, and adapts crowd behaviors to user-specified objectives i
 
 <div align="center">
   <img src="img/ctrlcwm-overview.png" width="100%">
-  <br><em>Trajectory prediction trains the state encoder h<sub>θ</sub> on real pedestrian data, which is then frozen. The actor π<sub>ψ</sub> and critic V<sub>φ</sub> learn over imagined rollouts on this representation, and CEM adds a user cost to the critic score for run-time control.</em>
+  <br><em>Trajectory prediction pretrains the crowd representation module ϕ<sub>rep</sub>, which is then frozen. The actor ϕ<sub>actor</sub> generates imagined crowd trajectories through repeated explicit state updates, the critic ϕ<sub>critic</sub> learns to rank candidate rollouts using trajectory-derived supervision, and the planner combines critic scores with user-defined spatial costs (J<sub>k</sub> = q<sub>k</sub> − λ<sub>user</sub> c<sub>k</sub>) for run-time control.</em>
 </div>
 
 <br>
 
 | Paper | Code |
 |:--|:--|
-| Crowd state, transition (Sec. 3.1, Eq. 2) | [`ctrl_cwm/simulation/simulator.py`](ctrl_cwm/simulation/simulator.py) `CtrlCWMSimulator` |
-| Feature extractor h<sub>θ</sub>: scene U-Net + interaction encoder with FiLM (Sec. 3.2) | [`ctrl_cwm/models/encoders.py`](ctrl_cwm/models/encoders.py) |
-| Goal, waypoint and dynamics heads | [`ctrl_cwm/models/heads.py`](ctrl_cwm/models/heads.py) |
+| Crowd state, transition (Sec. 3.1, Eq. 1–2) | [`ctrl_cwm/simulation/simulator.py`](ctrl_cwm/simulation/simulator.py) `CtrlCWMSimulator` |
+| Crowd representation module ϕ<sub>rep</sub>: scene U-Net + interaction encoder with FiLM (Sec. 3.2) | [`ctrl_cwm/models/encoders.py`](ctrl_cwm/models/encoders.py) |
+| Endpoint, waypoint and one-step heads | [`ctrl_cwm/models/heads.py`](ctrl_cwm/models/heads.py) |
 | Prediction objective (Eq. 3) | [`ctrl_cwm/training/stage1.py`](ctrl_cwm/training/stage1.py) `prediction_loss` |
-| Actor π<sub>ψ</sub> | [`ctrl_cwm/models/actor.py`](ctrl_cwm/models/actor.py) |
-| Imitation, kinematic, adversarial objectives (Eq. 4–6) | [`ctrl_cwm/training/losses.py`](ctrl_cwm/training/losses.py), [`stage2.py`](ctrl_cwm/training/stage2.py) `BehaviorLearner.actor_step` |
-| Critic V<sub>φ</sub>, candidate costs, listwise objective (Eq. 7–9) | [`ctrl_cwm/models/critic.py`](ctrl_cwm/models/critic.py), `BehaviorLearner.candidate_costs`, `critic_step` |
-| CEM planning with user costs (Sec. 3.4, Eq. 10–12, Alg. 1) | [`ctrl_cwm/planning/cem.py`](ctrl_cwm/planning/cem.py) `CEMPlanner`, `UserCost` |
-| Local goal updates every L steps (App. A.3) | `CtrlCWMSimulator._goals` |
-| Control compliance (Eq. 13) | [`tools/score_control.py`](tools/score_control.py) |
+| Actor ϕ<sub>actor</sub> | [`ctrl_cwm/models/actor.py`](ctrl_cwm/models/actor.py) |
+| Imitation, kinematic, adversarial objectives (Eq. 4) | [`ctrl_cwm/training/losses.py`](ctrl_cwm/training/losses.py), [`stage2.py`](ctrl_cwm/training/stage2.py) `BehaviorLearner.actor_step` |
+| Critic ϕ<sub>critic</sub>, candidate costs, listwise objective (Eq. 5–6) | [`ctrl_cwm/models/critic.py`](ctrl_cwm/models/critic.py), `BehaviorLearner.candidate_costs`, `critic_step` |
+| CEM planning with user costs (Sec. 3.4, Eq. 7) | [`ctrl_cwm/planning/cem.py`](ctrl_cwm/planning/cem.py) `CEMPlanner`, `UserCost` |
+| Local goal updates every L steps (App. A) | `CtrlCWMSimulator._goals` |
+| Control compliance (App. B) | [`tools/score_control.py`](tools/score_control.py) |
 
 <br>
 
 ## 📊 Results
 
 **Crowd generation.** Averages over five ETH–UCY folds, SDD, and GCS, with identical replayed arrivals across
-methods. **Bold**: best, <u>underline</u>: second best. Lower is better except Div.
+methods (Table 1). **Bold**: best, <u>underline</u>: second best. Lower is better except Div.
 
 | Method | Dens. | Freq. | Cov. | Pop. | Kinem. | DTW | Div. | Col. (%) |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | *Random-surface arrivals* | | | | | | | | |
-| ORCA | 1.044 | **0.099** | **0.099** | 2.659 | 1.015 | 2.857 | 0.196 | **0.009** |
-| CrowdES | <u>0.746</u> | 0.128 | 0.128 | <u>1.871</u> | <u>0.605</u> | <u>2.204</u> | **0.294** | 3.448 |
-| **Ctrl-CWM (ours)** | **0.477** | <u>0.111</u> | <u>0.111</u> | **1.244** | **0.545** | **1.713** | <u>0.285</u> | <u>1.739</u> |
+| ORCA | 1.044 | <u>0.099</u> | <u>0.099</u> | 2.659 | 1.015 | 2.857 | 0.196 | **0.009** |
+| TRACE | **0.423** | 0.116 | 0.116 | **1.149** | <u>0.585</u> | <u>2.041</u> | 0.275 | <u>1.305</u> |
+| CrowdES | 0.746 | 0.128 | 0.128 | 1.871 | 0.605 | 2.204 | **0.294** | 3.448 |
+| **Ctrl-CWM (ours)** | <u>0.477</u> | **0.095** | **0.095** | <u>1.244</u> | **0.545** | **1.713** | <u>0.285</u> | 1.739 |
 | *Diffusion arrivals* | | | | | | | | |
 | ORCA | 1.029 | 0.106 | 0.106 | 2.595 | 1.198 | 3.228 | 0.180 | **0.065** |
-| CrowdES | <u>0.147</u> | <u>0.052</u> | <u>0.051</u> | **0.315** | **0.525** | <u>2.126</u> | <u>0.297</u> | 1.930 |
-| **Ctrl-CWM (ours)** | **0.110** | **0.046** | **0.046** | <u>0.372</u> | <u>0.660</u> | **1.738** | **0.310** | <u>1.572</u> |
+| TRACE | 0.532 | 0.131 | 0.131 | 1.327 | **0.359** | <u>1.878</u> | <u>0.300</u> | 2.179 |
+| CrowdES | <u>0.147</u> | <u>0.052</u> | <u>0.051</u> | **0.315** | <u>0.525</u> | 2.126 | 0.297 | 1.930 |
+| **Ctrl-CWM (ours)** | **0.110** | **0.045** | **0.045** | <u>0.359</u> | 0.651 | **1.762** | **0.309** | <u>1.426</u> |
 
-**Run-time avoidance control.** Compliance C<sub>avoid</sub> = 1 − occ<sub>cmd</sub>/occ<sub>free</sub> (higher is better).
-Ctrl-CWM receives the objective online; the baselines get the obstacle from initialization.
+**Run-time avoidance control.** Compliance is the relative reduction of pedestrian steps inside the zone compared
+with the uncontrolled run (higher is better, Table 2). Ctrl-CWM receives the objective online; the baselines get it
+from initialization. Runtime per simulated second under avoidance control: ORCA 71 ms, TRACE 1,213 ms,
+CrowdES 87 ms, Ctrl-CWM 104 ms (32 ms actor-only).
 
 | Method | ETH | HOTEL | UNIV | ZARA1 | ZARA2 | SDD | GCS | AVG |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | *Disc zone* | | | | | | | | |
-| ORCA + obstacle | **1.000** | −1.154 | 0.530 | 0.428 | **1.000** | <u>0.344</u> | **0.999** | 0.450 |
-| CrowdES + map | 0.599 | <u>0.546</u> | <u>0.727</u> | <u>0.469</u> | 0.598 | 0.317 | 0.436 | <u>0.527</u> |
-| **Ctrl-CWM (ours)** | <u>0.837</u> | **0.988** | **0.831** | **0.752** | <u>0.714</u> | **0.877** | <u>0.827</u> | **0.832** |
+| ORCA + obstacle | **1.000** | −1.154 | 0.530 | 0.428 | **1.000** | 0.344 | <u>0.999</u> | 0.450 |
+| TRACE + guidance | 0.999 | <u>0.898</u> | <u>0.864</u> | <u>0.798</u> | 0.965 | <u>0.988</u> | 0.996 | <u>0.930</u> |
+| CrowdES + map | 0.599 | 0.546 | 0.727 | 0.469 | 0.598 | 0.317 | 0.436 | 0.527 |
+| **Ctrl-CWM (ours)** | **1.000** | **0.998** | **0.986** | **0.994** | **1.000** | **0.993** | **1.000** | **0.996** |
 | *Rectangle zone* | | | | | | | | |
-| ORCA + obstacle | **1.000** | −1.484 | 0.526 | −0.049 | **1.000** | −1.827 | <u>0.595</u> | −0.034 |
-| CrowdES + map | 0.883 | <u>0.808</u> | **0.779** | <u>0.790</u> | 0.824 | <u>0.114</u> | 0.301 | <u>0.643</u> |
-| **Ctrl-CWM (ours)** | <u>0.896</u> | **0.881** | <u>0.683</u> | **0.988** | <u>0.912</u> | **0.934** | **0.932** | **0.889** |
+| ORCA + obstacle | **1.000** | −1.484 | 0.526 | −0.049 | **1.000** | −1.827 | 0.595 | −0.034 |
+| TRACE + guidance | **1.000** | <u>0.896</u> | <u>0.857</u> | <u>0.812</u> | 0.931 | <u>0.976</u> | <u>0.988</u> | <u>0.923</u> |
+| CrowdES + map | 0.883 | 0.808 | 0.779 | 0.790 | 0.824 | 0.114 | 0.301 | 0.643 |
+| **Ctrl-CWM (ours)** | 1.000 | **0.996** | **0.939** | **0.996** | <u>0.999</u> | **0.996** | **1.000** | **0.989** |
 | *Multiple zones* | | | | | | | | |
-| ORCA + obstacle | <u>0.973</u> | **0.999** | <u>0.601</u> | −1.952 | −0.304 | −0.473 | <u>0.768</u> | 0.087 |
-| CrowdES + map | 0.479 | 0.542 | 0.549 | <u>0.781</u> | <u>0.751</u> | <u>0.525</u> | 0.424 | <u>0.579</u> |
-| **Ctrl-CWM (ours)** | **0.992** | <u>0.997</u> | **0.993** | **0.983** | **0.971** | **0.908** | **0.808** | **0.950** |
+| ORCA + obstacle | 0.973 | <u>0.999</u> | 0.601 | −1.952 | −0.304 | −0.473 | 0.768 | 0.087 |
+| TRACE + guidance | **1.000** | 0.932 | <u>0.937</u> | <u>0.867</u> | <u>0.827</u> | **0.986** | <u>0.983</u> | <u>0.933</u> |
+| CrowdES + map | 0.479 | 0.542 | 0.549 | 0.781 | 0.751 | 0.525 | 0.424 | 0.579 |
+| **Ctrl-CWM (ours)** | **1.000** | **1.000** | **0.996** | **0.989** | **0.994** | <u>0.983</u> | **1.000** | **0.995** |
+
+**Robot-reactive crowd control in Habitat 3.0.** Social-HM3D validation (1,087 episodes, 100 scenes) with three
+fixed navigation methods and identical pedestrian waypoints (Table 4). The GCS-trained model is applied to the unseen
+indoor scenes without retraining. All values except Steps are percentages; Zone is the fraction of replanned
+pedestrian steps ending inside the robot-centered zone. Attraction draws pedestrians into the robot's path, while
+avoidance makes them yield and improves success, path efficiency and personal-space compliance.
+
+| Navigation | Crowd | SR ↑ | SPL ↑ | PSC ↑ | H-coll. ↓ | Zone | Steps |
+|:--|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| A* | Benchmark humanoids | 45.6 | 44.8 | 90.4 | 54.2 | – | 73.6 |
+| A* | Ctrl-CWM, attraction | 36.8 | 36.1 | 87.3 | 62.9 | 24.7 | 65.6 |
+| A* | Ctrl-CWM, no objective | 47.0 | 46.1 | 89.5 | 52.7 | 8.9 | 72.1 |
+| A* | **Ctrl-CWM, avoidance** | 60.7 | 59.6 | 91.9 | 39.5 | 0.4 | 80.5 |
+| ORCA | Benchmark humanoids | 35.7 | 31.1 | 92.9 | 37.2 | – | 226.1 |
+| ORCA | Ctrl-CWM, attraction | 9.8 | 9.2 | 83.3 | 59.4 | 36.3 | 267.0 |
+| ORCA | Ctrl-CWM, no objective | 24.6 | 22.3 | 93.9 | 23.1 | 6.4 | 325.3 |
+| ORCA | **Ctrl-CWM, avoidance** | 48.9 | 43.7 | 97.2 | 12.7 | 0.3 | 303.8 |
+| Falcon | Benchmark humanoids | 54.4 | 49.8 | 89.7 | 42.5 | – | 107.5 |
+| Falcon | Ctrl-CWM, attraction | 45.2 | 42.0 | 84.6 | 54.4 | 26.4 | 90.2 |
+| Falcon | Ctrl-CWM, no objective | 59.9 | 55.1 | 88.2 | 38.0 | 8.8 | 105.7 |
+| Falcon | **Ctrl-CWM, avoidance** | 75.5 | 69.0 | 91.9 | 20.8 | 0.3 | 122.0 |
+
+**User study.** In a blinded study with 100 participants, Ctrl-CWM was selected over CrowdES in 85.8% of
+objective-following comparisons, and labels for Ctrl-CWM clips in Habitat agreed with the intended behavior in
+85.4% (avoidance), 78.8% (attraction) and 81.8% (no objective) of cases (Table 5).
 
 <br>
 
