@@ -18,11 +18,11 @@
   --ink: #16191d;
   --muted: #5b626b;
   --line: #d9ddd8;
-  --deck: #101316;
-  --deck-2: #1b2024;
-  --deck-line: #2c3338;
-  --deck-ink: #eef0ee;
-  --deck-muted: #9aa3a8;
+  --deck: #ffffff;
+  --deck-2: #f1f3f1;
+  --deck-line: #d9ddd8;
+  --deck-ink: #16191d;
+  --deck-muted: #5b626b;
   --ctrl: #2a6fd1;
   --free: #d23a33;
   --dyn: #1f9d68;
@@ -32,20 +32,6 @@
   --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --container: 1180px;
   --measure: 68ch;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1214; --surface: #171b1e; --ink: #e9ecea; --muted: #9ba3a8; --line: #2a3034;
-    --deck: #080a0b; --deck-2: #161b1e; --deck-line: #272e33;
-    --ctrl: #4f93ec; --free: #ff5c54; --dyn: #34c58a;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1214; --surface: #171b1e; --ink: #e9ecea; --muted: #9ba3a8; --line: #2a3034;
-  --deck: #080a0b; --deck-2: #161b1e; --deck-line: #272e33;
-  --ctrl: #4f93ec; --free: #ff5c54; --dyn: #34c58a;
-  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font: 400 1.075rem/1.62 var(--f-body); margin: 0; }
@@ -91,7 +77,7 @@ section { padding-block: 60px; border-top: 1px solid var(--line); display: grid;
 .btn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ctrl); }
 
 /* ---------- decks and cards ---------- */
-.deck { background: var(--deck); color: var(--deck-ink); border-radius: 16px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.deck { background: var(--deck); color: var(--deck-ink); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
 /* clips from the demonstration video keep their white status strips: a white card in both themes */
 .deck.light { background: #ffffff; color: #16191d; border: 1px solid var(--line); }
 .deck.light .cap, .deck.light .src, .deck.light .legend, .deck.light .group > .lab, .deck.light .pov .lab { color: #5b626b; }
@@ -101,7 +87,7 @@ section { padding-block: 60px; border-top: 1px solid var(--line); display: grid;
 .deck.light .scenes button { color: #16191d; }
 .deck.light .scenes button span { background: #f1f3f1; }
 .deck.light .vbox { background: #fff; }
-.vbox { position: relative; border-radius: 10px; overflow: hidden; background: #000; }
+.vbox { position: relative; border-radius: 10px; overflow: hidden; background: var(--deck-2); }
 .vbox video { width: 100%; max-width: 100%; display: block; aspect-ratio: var(--ar, 32/9); height: auto; background: inherit; }
 .vbox .tag { position: absolute; top: 10px; font: 600 0.68rem/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase;
   color: #fff; padding: 6px 9px; border-radius: 999px; pointer-events: none; max-width: 46%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -133,12 +119,12 @@ section { padding-block: 60px; border-top: 1px solid var(--line); display: grid;
 @media (max-width: 720px) { .seg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .seg button { font: 600 0.84rem/1.1 var(--f-display); color: var(--deck-ink); background: var(--deck-2); border: 1px solid var(--deck-line);
   border-radius: 8px; padding: 10px 8px; cursor: pointer; min-width: 0; }
-.seg button[aria-pressed="true"] { background: var(--deck-ink); color: #0c0f11; border-color: var(--deck-ink); }
+.seg button[aria-pressed="true"] { background: var(--deck-ink); color: #ffffff; border-color: var(--deck-ink); }
 .seg button small { display: block; font: 500 0.68rem/1.2 var(--f-mono); opacity: .7; margin-top: 3px; }
 .scenes { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 760px) { .scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .scenes button { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; overflow: hidden; text-align: left; color: var(--deck-ink); min-width: 0; }
-.scenes button img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: right center; }
+.scenes button img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
 .scenes button span { display: block; font: 600 0.7rem/1.2 var(--f-mono); padding: 6px 7px; background: var(--deck-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .scenes button[aria-pressed="true"] { border-color: var(--ctrl); }
 .src { font: 400 0.74rem/1.45 var(--f-mono); color: var(--deck-muted); padding: 0 4px; }
@@ -498,7 +484,7 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
         const b = document.createElement('button');
         b.type = 'button';
         b.setAttribute('aria-pressed', String(i === st.i));
-        b.innerHTML = `<img alt="" loading="lazy" src="${s.d || dir}/${s.v}.jpg"><span>${s.s}</span>`;
+        b.innerHTML = `<img alt="" loading="lazy" src="${s.d || dir}/${s.v}_t.jpg"><span>${s.s}</span>`;
         b.addEventListener('click', () => { st.i = i; render(); });
         box.appendChild(b);
       });
