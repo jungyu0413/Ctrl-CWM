@@ -9,23 +9,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: one 1180px container. Each section opens with its heading in a narrow left column and its text on the
-   right (stacks below 960px). Clips cut from the demonstration video keep their white status strips, so they sit in
-   light cards; the older clips sit in dark decks. Colours follow the paper's figures: blue = with control (Ctrl-CWM),
-   red = without control, green = learned dynamics. */
+   right (stacks below 960px). Clips cut from the demonstration video keep their white status strips, so every media
+   card is white. Colours follow the paper's figures: blue = with control (Ctrl-CWM), red = without control. The page
+   is always light. */
 :root {
   --bg: #f5f6f4;
   --surface: #ffffff;
   --ink: #16191d;
   --muted: #5b626b;
   --line: #d9ddd8;
-  --deck: #ffffff;
-  --deck-2: #f1f3f1;
-  --deck-line: #d9ddd8;
-  --deck-ink: #16191d;
-  --deck-muted: #5b626b;
   --ctrl: #2a6fd1;
   --free: #d23a33;
-  --dyn: #1f9d68;
   --accent: var(--ctrl);
   --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
   --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -44,22 +38,18 @@ body { background: var(--bg); color: var(--ink); font: 400 1.075rem/1.62 var(--f
   .intro { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); column-gap: 56px; }
   .intro h2 { font-size: 1.85rem; }
 }
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+h1, h2 { font-family: var(--f-display); text-wrap: balance; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
 h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.05rem); font-weight: 700; }
-h3 { font-size: 1.12rem; font-weight: 600; }
 p { margin: 0; text-wrap: pretty; }
-.nw { white-space: nowrap; }
 a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-code { font-family: var(--f-mono); font-size: 0.88em; }
 .eyebrow { font: 600 0.74rem/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-section { padding-block: 60px; border-top: 1px solid var(--line); display: grid; gap: 26px; }
+section { padding-block: 56px; border-top: 1px solid var(--line); display: grid; gap: 24px; }
 .abstract-text p { text-align: justify; hyphens: manual; }
-#abstract .intro { grid-template-columns: minmax(0, 1fr); }
+#abstract .intro, #results .intro, #video .intro { grid-template-columns: minmax(0, 1fr); }
 #abstract .prose.abstract-text { max-width: none; }
 #abstract .abstract-text p { font-size: 1.04rem; line-height: 1.72; }
 @media (max-width: 600px) { .abstract-text p { text-align: left; } }
-#results .intro, #video .intro, #more .intro { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------- hero ---------- */
 .hero { padding-block: 56px 32px; display: grid; gap: 18px; }
@@ -76,24 +66,14 @@ section { padding-block: 60px; border-top: 1px solid var(--line); display: grid;
   background: var(--surface); color: var(--ink); font: 600 0.9rem/1 var(--f-display); text-decoration: none; cursor: pointer; }
 .btn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ctrl); }
 
-/* ---------- decks and cards ---------- */
-.deck { background: var(--deck); color: var(--deck-ink); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
-/* clips from the demonstration video keep their white status strips: a white card in both themes */
-.deck.light { background: #ffffff; color: #16191d; border: 1px solid var(--line); }
-.deck.light .cap, .deck.light .src, .deck.light .legend, .deck.light .group > .lab, .deck.light .pov .lab { color: #5b626b; }
-.deck.light .cap b { color: #16191d; }
-.deck.light .seg button { background: #f1f3f1; color: #16191d; border-color: #d9ddd8; }
-.deck.light .seg button[aria-pressed="true"] { background: #16191d; color: #fff; border-color: #16191d; }
-.deck.light .scenes button { color: #16191d; }
-.deck.light .scenes button span { background: #f1f3f1; }
-.deck.light .vbox { background: #fff; }
-.vbox { position: relative; border-radius: 10px; overflow: hidden; background: var(--deck-2); }
-.vbox video { width: 100%; max-width: 100%; display: block; aspect-ratio: var(--ar, 32/9); height: auto; background: inherit; }
+/* ---------- media cards ---------- */
+.deck { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.vbox { position: relative; border-radius: 10px; overflow: hidden; background: #f1f3f1; }
+.vbox video { width: 100%; max-width: 100%; display: block; aspect-ratio: var(--ar, 16/9); height: auto; }
 .vbox .tag { position: absolute; top: 10px; font: 600 0.68rem/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase;
   color: #fff; padding: 6px 9px; border-radius: 999px; pointer-events: none; max-width: 46%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vbox .tag.l { left: 10px; background: rgba(210, 58, 51, .9); }
-.vbox .tag.r { left: calc(50% + 10px); background: rgba(42, 111, 209, .92); }
-.vbox .tag.m { background: rgba(42, 111, 209, .92); }
+.vbox .tag.m, .vbox .tag.r { background: rgba(42, 111, 209, .92); }
 .vbox .tag i { font-style: normal; }
 /* demonstration clips: two panels with a gap, right panel starts at 51.1% (1840 px crops) or 51.2% (robot crops) */
 .vbox.n video { aspect-ratio: 1840 / 564; }
@@ -104,51 +84,30 @@ section { padding-block: 60px; border-top: 1px solid var(--line); display: grid;
 .vbox.three .tag { max-width: 31%; }
 .vbox.three .tag.m { left: calc(33.7% + 10px); }
 .vbox.three .tag.r { left: calc(67.4% + 10px); }
-@media (max-width: 560px) { .vbox .tag i { display: none; } .vbox .tag { font-size: 0.58rem; padding: 4px 6px; top: 6px; } .vbox .tag.l { left: 6px; } .vbox .tag.r { left: calc(50% + 6px); } .vbox.n .tag.r { left: calc(51.1% + 6px); } .vbox.rb .tag.r { left: calc(51.2% + 6px); } }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 500 0.8rem/1.3 var(--f-mono); color: var(--deck-muted); padding: 2px 4px; }
-.legend span { display: inline-flex; align-items: center; gap: 7px; }
-.legend i { width: 22px; height: 4px; border-radius: 2px; display: inline-block; }
-.cap { color: var(--deck-muted); font: 400 0.84rem/1.55 var(--f-mono); padding: 0 4px; }
-.cap b { color: var(--deck-ink); font-weight: 600; }
+@media (max-width: 560px) { .vbox .tag i { display: none; } .vbox .tag { font-size: 0.58rem; padding: 4px 6px; top: 6px; } .vbox .tag.l { left: 6px; } .vbox.n .tag.r { left: calc(51.1% + 6px); } .vbox.rb .tag.r { left: calc(51.2% + 6px); } }
+.cap { color: var(--muted); font: 400 0.84rem/1.55 var(--f-mono); padding: 0 4px; }
+.cap b { color: var(--ink); font-weight: 600; }
 
 /* ---------- player ---------- */
 .player { display: grid; gap: 18px; }
 .group { display: grid; gap: 8px; min-width: 0; }
-.group > .lab { font: 600 0.7rem/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--deck-muted); }
-.seg { display: grid; grid-template-columns: repeat(var(--k, 4), minmax(0, 1fr)); gap: 6px; max-width: 640px; }
-@media (max-width: 720px) { .seg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.seg button { font: 600 0.84rem/1.1 var(--f-display); color: var(--deck-ink); background: var(--deck-2); border: 1px solid var(--deck-line);
-  border-radius: 8px; padding: 10px 8px; cursor: pointer; min-width: 0; }
-.seg button[aria-pressed="true"] { background: var(--deck-ink); color: #ffffff; border-color: var(--deck-ink); }
+.group > .lab { font: 600 0.7rem/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.seg { display: grid; grid-template-columns: repeat(var(--k, 3), minmax(0, 1fr)); gap: 6px; max-width: 640px; }
+.seg button { font: 600 0.84rem/1.1 var(--f-display); color: var(--ink); background: #f1f3f1; border: 1px solid var(--line); border-radius: 8px; padding: 10px 8px; cursor: pointer; min-width: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #ffffff; border-color: var(--ink); }
 .seg button small { display: block; font: 500 0.68rem/1.2 var(--f-mono); opacity: .7; margin-top: 3px; }
 .scenes { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 760px) { .scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.scenes button { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; overflow: hidden; text-align: left; color: var(--deck-ink); min-width: 0; }
+.scenes button { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; overflow: hidden; text-align: left; color: var(--ink); min-width: 0; }
 .scenes button img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
-.scenes button span { display: block; font: 600 0.7rem/1.2 var(--f-mono); padding: 6px 7px; background: var(--deck-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scenes button span { display: block; font: 600 0.7rem/1.2 var(--f-mono); padding: 6px 7px; background: #f1f3f1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .scenes button[aria-pressed="true"] { border-color: var(--ctrl); }
-.src { font: 400 0.74rem/1.45 var(--f-mono); color: var(--deck-muted); padding: 0 4px; }
-
-/* ---------- pov pair ---------- */
-.pov { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 760px) { .pov { grid-template-columns: minmax(0, 1fr); } }
-.pov .lab { font: 600 0.7rem/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--deck-muted); margin: 0 2px 8px; }
-.deckbtn { font: 600 0.8rem/1 var(--f-display); color: var(--deck-ink); background: var(--deck-2); border: 1px solid var(--deck-line); border-radius: 999px; padding: 8px 14px; cursor: pointer; justify-self: start; }
 
 /* ---------- paper figure ---------- */
 .paperfig { margin: 0; display: grid; gap: 12px; min-width: 0; }
 .paperfig .frame { display: block; background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: clamp(10px, 2vw, 22px); overflow-x: auto; }
 .paperfig img { display: block; width: 100%; height: auto; }
 .paperfig figcaption { color: var(--muted); font-size: 0.95rem; max-width: 100ch; }
-
-/* ---------- method ---------- */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; counter-reset: s; padding: 0; margin: 0; }
-@media (max-width: 860px) { .steps { grid-template-columns: minmax(0, 1fr); } }
-.steps li { list-style: none; border-top: 3px solid var(--c, var(--ink)); padding-top: 12px; min-width: 0; display: grid; gap: 6px; align-content: start; }
-.steps li::before { counter-increment: s; content: "Stage " counter(s); font: 600 0.72rem/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.steps p { font-size: 0.95rem; color: var(--muted); }
-.formula { font: 400 0.95rem/1.6 var(--f-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; white-space: nowrap; }
-.formula .why { display: block; white-space: normal; font: 400 0.92rem/1.5 var(--f-body); color: var(--muted); margin-top: 6px; }
 
 /* ---------- results ---------- */
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
@@ -166,16 +125,12 @@ tr.ours td { color: var(--ctrl); }
 tr.ours td:first-child { font-weight: 700; }
 td.b { font-weight: 700; }
 td.u { text-decoration: underline; text-underline-offset: 3px; }
-td.up { color: var(--ctrl); font-weight: 600; }
-td.dn { color: var(--free); }
-td.sub { padding-left: 28px; font-family: var(--f-display); font-weight: 500; text-align: left; }
 tbody tr:last-child td { border-bottom: 0; }
 .tnote { color: var(--muted); font-size: 0.92rem; max-width: 100ch; }
 .tables { display: grid; gap: 14px; }
 
 pre.bib { font: 400 0.82rem/1.55 var(--f-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; margin: 0; }
 footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); display: grid; gap: 8px; }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 
 <div class="page">
@@ -194,17 +149,16 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
       <a class="btn" href="https://arxiv.org/abs/2610.09438" target="_blank" rel="noopener"><span class="dot"></span>arXiv</a>
       <a class="btn" href="https://github.com/jungyu0413/Ctrl-CWM" target="_blank" rel="noopener">Code</a>
       <a class="btn" href="#video">Video</a>
-      <a class="btn" href="#control">Interactive comparison</a>
       <a class="btn" href="#bibtex">BibTeX</a>
     </div>
   </header>
 
-  <div class="deck light">
+  <div class="deck">
     <div class="vbox rb">
       <video id="hero" src="n/rb_zara_fixed.mp4" poster="n/rb_zara_fixed.jpg" autoplay muted loop playsinline preload="metadata"></video>
       <span class="tag l">Without control<i> · no user objective</i></span><span class="tag r">With control<i> · avoidance objective</i></span>
     </div>
-    <p class="cap"><b>A robot drives a fixed path through a ZARA crowd.</b> Both sides are Ctrl-CWM rollouts with the same robot motion. The right side adds a robot-centred avoidance objective at run time, so pedestrians yield. The top view tracks the generated trajectories and the closest approach to the robot; red marks a pedestrian who came closer than 0.6 m.</p>
+    <p class="cap"><b>A robot drives a fixed path through a ZARA crowd.</b> Same rollout and robot motion on both sides; the right side adds a robot-centred avoidance objective at run time, so pedestrians yield. Red in the top view: closer than 0.6 m to the robot.</p>
   </div>
 
   <section id="abstract">
@@ -215,10 +169,10 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
       </div>
     </div>
     <div class="kpis">
-      <div class="kpi"><b>9 / 16</b><span>average generation scores ranked first, second on five more (vs. ORCA, TRACE, CrowdES)</span></div>
-      <div class="kpi"><b>0.989–0.996</b><span>avoidance compliance over disc, rectangle and multiple zones (TRACE 0.923–0.933, CrowdES 0.527–0.643)</span></div>
-      <div class="kpi"><b>+13.7 to +24.3 pp</b><span>robot navigation success under avoidance vs. no objective, for A*, ORCA and Falcon in Habitat 3.0</span></div>
-      <div class="kpi"><b>85.8%</b><span>of blinded comparisons chose Ctrl-CWM over CrowdES for following the objective (100 participants)</span></div>
+      <div class="kpi"><b>9 / 16</b><span>average generation scores ranked first (vs. ORCA, TRACE, CrowdES)</span></div>
+      <div class="kpi"><b>0.989–0.996</b><span>avoidance compliance over three zone types (CrowdES 0.527–0.643)</span></div>
+      <div class="kpi"><b>+13.7 to +24.3 pp</b><span>robot navigation success under avoidance, for A*, ORCA and Falcon in Habitat 3.0</span></div>
+      <div class="kpi"><b>85.8%</b><span>of blinded comparisons chose Ctrl-CWM over CrowdES for following the objective</span></div>
     </div>
   </section>
 
@@ -226,30 +180,23 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
     <div class="intro">
       <div class="head"><div class="eyebrow">Method</div><h2>Imagine, rank, then act</h2></div>
       <div class="prose">
-        <p>Pedestrian videos record how people moved, but they define no actions and no rewards. Ctrl-CWM builds both from trajectory prediction, then plans over imagined crowd futures. A user objective enters only as a cost at planning time, so it can be added, changed or removed while the simulation runs.</p>
+        <p>Pedestrian videos record how people moved, but define no actions and no rewards. Ctrl-CWM builds both from trajectory prediction, then plans over imagined crowd futures: at every step, CEM samples displacements around the actor's proposal, imagines a few steps for each and maximises J<sub>k</sub> = q<sub>k</sub> − λ<sub>user</sub> c<sub>k</sub>, where the critic score q<sub>k</sub> keeps motion human-like and the spatial cost c<sub>k</sub> encodes the objective. The objective enters only at planning time, so it can be added or changed while the simulation runs.</p>
       </div>
     </div>
     <figure class="paperfig">
       <a class="frame" href="figs/overview.png" target="_blank" rel="noopener"><img src="figs/overview.png" alt="Overview of Ctrl-CWM: crowd representation learning from trajectory prediction, learning behaviour in imagination with an actor and a critic, and planning and control with user-defined spatial costs" width="2045" height="564"></a>
       <figcaption>Trajectory prediction pretrains the crowd representation module ϕ<sub>rep</sub>, which is then frozen. The actor ϕ<sub>actor</sub> generates imagined crowd trajectories through repeated explicit state updates, the critic ϕ<sub>critic</sub> learns to rank candidate rollouts from trajectory-derived costs, and the planner combines critic scores with user-defined spatial costs for run-time control.</figcaption>
     </figure>
-    <ol class="steps">
-      <li style="--c:var(--dyn)"><h3>Crowd representation from prediction</h3><p>A U-Net scene encoder over the semantic map and pedestrian heatmaps, plus an interaction encoder (a GRU over each pedestrian's velocity history and attention over neighbours), is pretrained on real trajectories with three heads: window endpoint, waypoints and one-step motion. The feature extractor ϕ<sub>rep</sub> is then frozen to keep the learned human dynamics.</p></li>
-      <li style="--c:var(--free)"><h3>Behaviour in imagination</h3><p>The actor ϕ<sub>actor</sub> proposes each pedestrian's next displacement and rolls the whole crowd forward for L steps with explicit state updates, trained with soft-DTW imitation, kinematic and adversarial losses. The critic ϕ<sub>critic</sub> learns to rank K alternative first steps by the imitation, kinematic and collision cost of the crowd motion that follows, with a listwise objective.</p></li>
-      <li style="--c:var(--ctrl)"><h3>Planning and run-time control</h3><p>At every step, CEM samples K displacements around the actor's proposal, imagines H steps for each and maximises J<sub>k</sub>. The spatial cost c<sub>k</sub> is the fraction of imagined positions inside an avoidance region, or the normalised distance to an attraction target, and the region can be attached to a moving robot. With λ<sub>user</sub> = 0 the same planner generates crowds.</p></li>
-    </ol>
-    <div class="formula">J<sub>k</sub> = q<sub>k</sub> − λ<sub>user</sub> · c<sub>k</sub>
-      <span class="why">The critic score q<sub>k</sub> keeps motion human-like, the spatial cost c<sub>k</sub> encodes the objective, and λ<sub>user</sub> ≥ 0 balances the two. Defaults K = 16, I = 4, H = 4 take about 10 ms per planning call.</span></div>
   </section>
 
   <section id="control">
     <div class="intro">
       <div class="head"><div class="eyebrow">Results · run-time spatial control</div><h2>Change the objective while the crowd is moving</h2></div>
       <div class="prose">
-        <p>Objectives can be static regions and targets, or regions attached to moving entities. Controlled and uncontrolled runs share the first part of each episode; the objective is activated only in the controlled run. The baseline, CrowdES, receives its map constraint from initialisation. The strip under each clip shows time spent inside the zone, or whether pedestrians have reached the target.</p>
+        <p>The objective is activated while the crowd is already moving. The strip under each clip shows time spent inside the zone, or whether pedestrians have reached the target.</p>
       </div>
     </div>
-    <div class="deck light">
+    <div class="deck">
       <div class="player" id="p1">
         <div class="vbox n">
           <video src="n/av_disc.mp4" poster="n/av_disc.jpg" autoplay muted loop playsinline preload="metadata"></video>
@@ -259,78 +206,33 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
         <div class="group"><div class="lab">Scene</div><div class="scenes"></div></div>
       </div>
       <p class="cap"></p>
-      <p class="src"></p>
-    </div>
-  </section>
-
-  <section id="habitat">
-    <div class="intro">
-      <div class="head"><div class="eyebrow">Results · robot-reactive crowd control</div><h2>Pedestrians that react to a navigating robot</h2></div>
-      <div class="prose">
-        <p>Social-HM3D, built on Habitat 3.0, places a Spot robot among waypoint-following humanoids in 100 indoor scenes. Three navigation methods are kept fixed, A*, ORCA and the released Falcon policy, and only the crowd changes: the benchmark humanoids, or Ctrl-CWM under attraction, no objective and avoidance. The GCS-trained model is applied to these unseen indoor scenes without retraining. Nearby pedestrians are periodically replanned with a robot-centred zone, and the planned motion is blended with waypoint following for the humanoid controller.</p>
-      </div>
-    </div>
-    <div class="deck light">
-      <div class="vbox three">
-        <video id="three" src="n/hb_three.mp4" poster="n/hb_three.jpg" autoplay muted loop playsinline preload="metadata"></video>
-        <span class="tag l">Without control<i> · Habitat humanoids</i></span><span class="tag m">With control<i> · avoidance</i></span><span class="tag r">With control<i> · attraction</i></span>
-      </div>
-      <p class="cap"><b>One episode, three crowd behaviours.</b> The episode and the robot policy are the same in all three panels. The pedestrian passes close to the robot, keeps clear of it, or approaches and blocks its path.</p>
-    </div>
-    <div class="deck light">
-      <div class="player" id="p2">
-        <div class="vbox n">
-          <video src="n/hb_hallway.mp4" poster="n/hb_hallway.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <span class="tag l"></span><span class="tag r"></span>
-        </div>
-        <div class="group"><div class="lab">Objective</div><div class="seg" style="--k:2"></div></div>
-        <div class="group"><div class="lab">Episode</div><div class="scenes"></div></div>
-      </div>
-      <p class="cap"></p>
-      <p class="src"></p>
-    </div>
-    <div class="tables">
-      <div class="tscroll"><table>
-<thead><tr><th>Robot navigation · Social-HM3D</th><th>Crowd</th><th>SR ↑</th><th>SPL ↑</th><th>PSC ↑</th><th>H-coll. ↓</th><th>Zone</th><th>Steps</th></tr></thead>
-<tbody>
-<tr class="grp"><td colspan="8">A*</td></tr>
-<tr><td class="sub">Benchmark humanoids</td><td>Original</td><td>45.6</td><td>44.8</td><td>90.4</td><td>54.2</td><td>–</td><td>73.6</td></tr>
-<tr><td class="sub">Ctrl-CWM · attraction</td><td>Attract</td><td class="dn">36.8</td><td class="dn">36.1</td><td class="dn">87.3</td><td class="dn">62.9</td><td class="dn">24.7</td><td>65.6</td></tr>
-<tr><td class="sub">Ctrl-CWM · no objective</td><td>None</td><td>47.0</td><td>46.1</td><td>89.5</td><td>52.7</td><td>8.9</td><td>72.1</td></tr>
-<tr><td class="sub">Ctrl-CWM · avoidance</td><td>Avoid</td><td class="up">60.7</td><td class="up">59.6</td><td class="up">91.9</td><td class="up">39.5</td><td class="up">0.4</td><td>80.5</td></tr>
-<tr class="grp"><td colspan="8">ORCA</td></tr>
-<tr><td class="sub">Benchmark humanoids</td><td>Original</td><td>35.7</td><td>31.1</td><td>92.9</td><td>37.2</td><td>–</td><td>226.1</td></tr>
-<tr><td class="sub">Ctrl-CWM · attraction</td><td>Attract</td><td class="dn">9.8</td><td class="dn">9.2</td><td class="dn">83.3</td><td class="dn">59.4</td><td class="dn">36.3</td><td>267.0</td></tr>
-<tr><td class="sub">Ctrl-CWM · no objective</td><td>None</td><td>24.6</td><td>22.3</td><td>93.9</td><td>23.1</td><td>6.4</td><td>325.3</td></tr>
-<tr><td class="sub">Ctrl-CWM · avoidance</td><td>Avoid</td><td class="up">48.9</td><td class="up">43.7</td><td class="up">97.2</td><td class="up">12.7</td><td class="up">0.3</td><td>303.8</td></tr>
-<tr class="grp"><td colspan="8">Falcon</td></tr>
-<tr><td class="sub">Benchmark humanoids</td><td>Original</td><td>54.4</td><td>49.8</td><td>89.7</td><td>42.5</td><td>–</td><td>107.5</td></tr>
-<tr><td class="sub">Ctrl-CWM · attraction</td><td>Attract</td><td class="dn">45.2</td><td class="dn">42.0</td><td class="dn">84.6</td><td class="dn">54.4</td><td class="dn">26.4</td><td>90.2</td></tr>
-<tr><td class="sub">Ctrl-CWM · no objective</td><td>None</td><td>59.9</td><td>55.1</td><td>88.2</td><td>38.0</td><td>8.8</td><td>105.7</td></tr>
-<tr><td class="sub">Ctrl-CWM · avoidance</td><td>Avoid</td><td class="up">75.5</td><td class="up">69.0</td><td class="up">91.9</td><td class="up">20.8</td><td class="up">0.3</td><td>122.0</td></tr>
-</tbody></table></div>
-      <p class="tnote">Social-HM3D validation, 1,087 episodes across 100 scenes, with identical pedestrian waypoints and episode settings. SR: success rate, SPL: success weighted by path length, PSC: personal-space compliance, H-coll.: episodes with a human collision, Zone: fraction of replanned pedestrian steps ending inside the robot-centred zone, all in %. Relative to the no-objective crowd (None), <span style="color:var(--ctrl);font-weight:600">blue</span> is better and <span style="color:var(--free)">red</span> is worse. Attraction draws pedestrians into the robot's path; avoidance makes them yield, which raises success and path efficiency and lowers collisions for all three navigation methods.</p>
     </div>
   </section>
 
   <section id="robot">
     <div class="intro">
-      <div class="head"><div class="eyebrow">Results · robot-reactive crowd control</div><h2>The same crowd, rendered around a wheeled robot</h2></div>
+      <div class="head"><div class="eyebrow">Results · robot-reactive crowd control</div><h2>Pedestrians that react to a navigating robot</h2></div>
       <div class="prose">
-        <p>The same mechanism rendered in CARLA: a wheeled robot drives through a crowd generated by Ctrl-CWM, either along a fixed path or with a learned navigation policy. Both sides share the robot motion; only the right side receives a robot-centred avoidance objective. The top views show the generated trajectories, the robot path and the closest approach to the robot.</p>
+        <p>A robot-centred zone makes the crowd yield to, or gather around, a navigating robot. In Social-HM3D (Habitat 3.0) the GCS-trained model is applied to unseen indoor scenes without retraining, with the navigation policy fixed; the same mechanism is rendered in CARLA around a wheeled robot.</p>
       </div>
     </div>
-    <div class="deck light">
-      <div class="player" id="p3">
-        <div class="vbox rb">
-          <video src="n/rb_zara_fixed.mp4" poster="n/rb_zara_fixed.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="deck">
+      <div class="vbox three">
+        <video id="three" src="n/hb_three.mp4" poster="n/hb_three.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <span class="tag l">Without control<i> · Habitat humanoids</i></span><span class="tag m">With control<i> · avoidance</i></span><span class="tag r">With control<i> · attraction</i></span>
+      </div>
+      <p class="cap"><b>One episode, three crowd behaviours.</b> Same episode and robot policy: the pedestrian passes close to the robot, keeps clear of it, or approaches and blocks its path.</p>
+    </div>
+    <div class="deck">
+      <div class="player" id="p2">
+        <div class="vbox n">
+          <video src="n/hb_hallway.mp4" poster="n/hb_hallway.jpg" autoplay muted loop playsinline preload="metadata"></video>
           <span class="tag l"></span><span class="tag r"></span>
         </div>
-        <div class="seg" style="display:none"></div>
-        <div class="group"><div class="lab">Scene</div><div class="scenes"></div></div>
+        <div class="group"><div class="lab">Setting</div><div class="seg" style="--k:3"></div></div>
+        <div class="group"><div class="lab">Episode</div><div class="scenes"></div></div>
       </div>
       <p class="cap"></p>
-      <p class="src"></p>
     </div>
   </section>
 
@@ -353,7 +255,7 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
 <tr><td>CrowdES</td><td class="u">0.147</td><td class="u">0.052</td><td class="u">0.051</td><td class="b">0.315</td><td class="u">0.525</td><td>2.126</td><td>0.297</td><td>1.930</td></tr>
 <tr class="ours"><td>Ctrl-CWM (ours)</td><td class="b">0.110</td><td class="b">0.045</td><td class="b">0.045</td><td class="u">0.359</td><td>0.651</td><td class="b">1.762</td><td class="b">0.309</td><td class="u">1.426</td></tr>
 </tbody></table></div>
-      <p class="tnote">Crowd behaviour generation with identical replayed arrivals across methods (Table 1 of the paper), averaged over five ETH–UCY folds, SDD and GCS. Lower is better except diversity. ORCA optimises collision avoidance directly and has the lowest collision rate, but the highest density error and DTW. Relative to CrowdES, Ctrl-CWM reduces average DTW by 22% and 17% under the two arrival protocols, with collision-rate reductions of 50% and 26%.</p>
+      <p class="tnote">Crowd generation with identical replayed arrivals, averaged over five ETH–UCY folds, SDD and GCS (Table 1). Lower is better except diversity. Relative to CrowdES, Ctrl-CWM reduces average DTW by 22% and 17% under the two arrival protocols.</p>
     </div>
     <div class="tables">
       <div class="tscroll"><table>
@@ -375,21 +277,7 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
 <tr><td>CrowdES + map</td><td>0.479</td><td>0.542</td><td>0.549</td><td>0.781</td><td>0.751</td><td>0.525</td><td>0.424</td><td>0.579</td></tr>
 <tr class="ours"><td>Ctrl-CWM (ours)</td><td class="b">1.000</td><td class="b">1.000</td><td class="b">0.996</td><td class="b">0.989</td><td class="b">0.994</td><td class="u">0.983</td><td class="b">1.000</td><td class="b">0.995</td></tr>
 </tbody></table></div>
-      <p class="tnote">Run-time avoidance compliance (Table 2 of the paper): the relative reduction of pedestrian steps inside the zone compared with the uncontrolled run. One means the controlled crowd never enters the zone, zero means no reduction, negative values mean more occupancy. Ctrl-CWM activates the objective online; the baselines get it from initialisation. Runtime per simulated second under avoidance control: ORCA 71 ms, TRACE 1,213 ms, CrowdES 87 ms, Ctrl-CWM 104 ms (32 ms actor-only).</p>
-    </div>
-    <div class="tables">
-      <div class="tscroll"><table style="min-width:0">
-<thead><tr><th>User study · 100 participants</th><th>Condition</th><th>Rate</th></tr></thead>
-<tbody>
-<tr class="grp"><td colspan="3">Part 1 · objective following, selection rate</td></tr>
-<tr class="ours"><td>Ctrl-CWM preferred</td><td>four scenes</td><td class="b">85.8%</td></tr>
-<tr><td>CrowdES preferred</td><td>four scenes</td><td>14.3%</td></tr>
-<tr class="grp"><td colspan="3">Part 2 · behaviour identification, agreement with the intended response</td></tr>
-<tr><td>Ctrl-CWM, avoidance objective</td><td>yielding to the robot</td><td>85.4%</td></tr>
-<tr><td>Ctrl-CWM, attraction objective</td><td>obstructing the robot</td><td>78.8%</td></tr>
-<tr><td>Ctrl-CWM, no objective</td><td>ignoring the robot</td><td>81.8%</td></tr>
-</tbody></table></div>
-      <p class="tnote">Blinded user study with 100 participants from CloudResearch Connect. Part 1 compares Ctrl-CWM and CrowdES in four scenes; Part 2 asks participants to label clips from eight Habitat episodes as yielding to, obstructing, or ignoring the robot, and reports agreement with the intended behaviour.</p>
+      <p class="tnote">Avoidance compliance (Table 2): the relative reduction of pedestrian steps inside the zone compared with the uncontrolled run; one means the zone is never entered. Ctrl-CWM activates the objective online, the baselines get it from initialisation. Runtime per simulated second: ORCA 71 ms, TRACE 1,213 ms, CrowdES 87 ms, Ctrl-CWM 104 ms. Robot navigation (Habitat 3.0) and user-study results are in Tables 4 and 5 of the paper.</p>
     </div>
   </section>
 
@@ -399,35 +287,9 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
     </div>
     <div class="deck">
       <div class="vbox">
-        <video id="full" src="n/demo.mp4" poster="n/demo.jpg" controls playsinline preload="none" style="--ar:16/9"></video>
+        <video id="full" src="n/demo.mp4" poster="n/demo.jpg" controls playsinline preload="none"></video>
       </div>
-      <p class="cap"><b>Qualitative demonstration, 2 min 41 s.</b> Avoidance of static regions and moving entities, attraction, robot-reactive crowd control in Habitat 3.0, and robot navigation through generated crowds in CARLA. Ctrl-CWM generates trajectories only; characters, walking animations and body poses are not part of this work.</p>
-    </div>
-  </section>
-
-  <section id="more">
-    <div class="intro">
-      <div class="head"><div class="eyebrow">More scenes</div><h2>Objectives in other places, and what happens mid-scene</h2></div>
-    </div>
-    <div class="deck">
-      <div class="player" id="p4">
-        <div class="vbox">
-          <video src="v/event_crash.mp4" poster="v/event_crash.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <span class="tag l"></span><span class="tag r"></span>
-        </div>
-        <div class="group"><div class="lab">Objective</div><div class="seg" style="--k:3"></div></div>
-        <div class="group"><div class="lab">Scene</div><div class="scenes"></div></div>
-      </div>
-      <p class="cap"></p>
-      <p class="src"></p>
-    </div>
-    <div class="deck">
-      <div class="pov">
-        <div><div class="lab">Third-person</div><div class="vbox"><video id="povA" src="v/pov_third.mp4" poster="v/pov_third.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag l">Without</span><span class="tag r">With control</span></div></div>
-        <div><div class="lab">Ego-centric</div><div class="vbox"><video id="povB" src="v/pov_ego.mp4" poster="v/pov_ego.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag l">Without</span><span class="tag r">With control</span></div></div>
-      </div>
-      <p class="cap"><b>Through a pedestrian's eyes.</b> The same rollout seen from above and from one of the pedestrians.</p>
-      <button class="deckbtn" type="button" id="povRestart">Restart both</button>
+      <p class="cap"><b>2 min 41 s.</b> Avoidance, attraction, robot-reactive crowd control in Habitat 3.0, and robot navigation through generated crowds in CARLA. Ctrl-CWM generates trajectories only; characters, walking animations and body poses are not part of this work.</p>
     </div>
   </section>
 
@@ -443,30 +305,24 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
   </section>
 
   <footer>
-    <p>Scene credits: ZARA scenes and the wheeled-robot scenes are rendered in CARLA (Unreal Engine). Indoor scenes: HM3D through Social-HM3D and Habitat 3.0. King's Cross 3D map data, Google (Photorealistic 3D Tiles). Tokyo buildings, Project PLATEAU, MLIT Japan (PDL 1.0). Seoul heritage models, Korea Heritage Service (KOGL Type 1). Streets and layout © OpenStreetMap contributors (ODbL). Props by Quaternius, Kenney, and iPoly3D (CC0).</p>
-    <p>Rendered scenes visualise simulated trajectories and are not footage of real people. Demonstration clips are selected rollouts; all numbers come from the full benchmark protocol in the paper.</p>
+    <p>Scene credits: ZARA and wheeled-robot scenes rendered in CARLA; indoor scenes from HM3D through Social-HM3D and Habitat 3.0; King's Cross 3D map data, Google (Photorealistic 3D Tiles); Tokyo buildings, Project PLATEAU, MLIT Japan (PDL 1.0); © OpenStreetMap contributors (ODbL). Rendered scenes visualise simulated trajectories and are not footage of real people.</p>
   </footer>
 </div>
 
 <script>
 (function () {
   const $ = (s, r) => (r || document).querySelector(s);
-  const GOOGLE = '3D map data: Google (Photorealistic 3D Tiles).';
-  const PL = 'Buildings: Project PLATEAU, MLIT Japan (PDL 1.0); © OpenStreetMap contributors.';
-  const KH = 'Measured model: Korea Heritage Service (KOGL Type 1); © OpenStreetMap contributors.';
-  const CARLA = 'ZARA scene rendered in CARLA.';
-  const HAB = 'Scenes: HM3D through Social-HM3D and Habitat 3.0. Robot: Spot.';
 
-  // size each video box to its clip
+  // size each video box to its clip once the metadata arrives
   const fit = (v) => v.addEventListener('loadedmetadata', () => { if (v.videoWidth) v.style.setProperty('--ar', `${v.videoWidth} / ${v.videoHeight}`); });
   document.querySelectorAll('video').forEach(fit);
 
   const tag = (t) => t.replace(' · ', '<i> · ') + (t.includes(' · ') ? '</i>' : '');
 
-  // one player = objective buttons + scene thumbnails + a video with two or three tags
-  function player(id, cats, dir, cls) {
+  // one player = category buttons + scene thumbnails + a video with two tags
+  function player(id, cats) {
     const root = $(id), v = $('video', root), seg = $('.seg', root), box = $('.scenes', root), vbox = $('.vbox', root);
-    const card = root.parentElement, cap = $('.cap', card), src = $('.src', card);
+    const cap = $('.cap', root.parentElement);
     const st = { cat: cats[0].id, i: 0 };
     cats.forEach((c) => {
       const b = document.createElement('button');
@@ -484,17 +340,16 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
         const b = document.createElement('button');
         b.type = 'button';
         b.setAttribute('aria-pressed', String(i === st.i));
-        b.innerHTML = `<img alt="" loading="lazy" src="${s.d || dir}/${s.v}_t.jpg"><span>${s.s}</span>`;
+        b.innerHTML = `<img alt="" loading="lazy" src="n/${s.v}_t.jpg"><span>${s.s}</span>`;
         b.addEventListener('click', () => { st.i = i; render(); });
         box.appendChild(b);
       });
-      const file = `${sc.d || dir}/${sc.v}.mp4`;
-      if (!v.src.endsWith(file)) { v.poster = `${sc.d || dir}/${sc.v}.jpg`; v.src = file; v.play().catch(() => {}); }
-      vbox.className = 'vbox ' + (sc.cls || cls || '');
-      $('.tag.l', vbox).innerHTML = tag(sc.l || cat.l || 'Without control');
-      $('.tag.r', vbox).innerHTML = tag(sc.r || cat.r || 'With control · Ctrl-CWM');
+      const file = `n/${sc.v}.mp4`;
+      if (!v.src.endsWith(file)) { v.poster = `n/${sc.v}.jpg`; v.src = file; v.play().catch(() => {}); }
+      vbox.className = 'vbox ' + (cat.cls || 'n');
+      $('.tag.l', vbox).innerHTML = tag(cat.l);
+      $('.tag.r', vbox).innerHTML = tag(cat.r);
       cap.innerHTML = `<b>${sc.s}.</b> ${sc.c}`;
-      src.textContent = sc.src || '';
     }
     render();
   }
@@ -502,57 +357,28 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
   // run-time spatial control: CrowdES on the left, Ctrl-CWM with the objective on the right
   player('#p1', [
     { id: 'avoid', name: 'Avoidance', note: 'keep out of a region', l: 'Without control · CrowdES', r: 'With control · Ctrl-CWM, avoidance objective', scenes: [
-      { v: 'av_disc', s: 'Disc-shaped zone, ZARA1', c: 'An avoidance objective, added while the crowd is moving, redirects the pedestrian around the disc-shaped zone. The counter shows time spent inside the zone.', src: CARLA },
-      { v: 'av_rect', s: 'Rectangular zone, ZARA1', c: 'The same pedestrian flow with a rectangular zone. The controlled pedestrian is redirected away from it; the uncontrolled one walks straight through.', src: CARLA },
-      { v: 'av_crash', s: 'Vehicle crash, Shibuya', c: 'Two vehicles collide at the crossing. A region attached to the crashed vehicles redirects pedestrians away from them.', src: PL } ] },
+      { v: 'av_disc', s: 'Disc-shaped zone, ZARA1', c: 'An avoidance objective, added while the crowd is moving, redirects the pedestrian around the zone.' },
+      { v: 'av_rect', s: 'Rectangular zone, ZARA1', c: 'The controlled pedestrian is redirected away from the zone; the uncontrolled one walks straight through.' },
+      { v: 'av_crash', s: 'Vehicle crash, Shibuya', c: 'Two vehicles collide at the crossing. A region attached to the crashed vehicles redirects pedestrians away from them.' } ] },
     { id: 'attract', name: 'Attraction', note: 'move toward a target', l: 'Without control · CrowdES', r: 'With control · Ctrl-CWM, attraction objective', scenes: [
-      { v: 'at_stage', s: 'Street stage, Shibuya', c: 'An attraction objective guides pedestrians toward the stage, where they gather like an audience. The chance to watch performers is an important attraction of public spaces (Carr et al., 1992).', src: PL },
-      { v: 'at_fountain', s: 'Fountain, King’s Cross', c: 'An attraction objective guides pedestrians toward the fountain. Fountains often act as a focus of interest in public spaces (Carr et al., 1992).', src: GOOGLE } ] },
-  ], 'n', 'n');
+      { v: 'at_stage', s: 'Street stage, Shibuya', c: 'An attraction objective guides pedestrians toward the stage, where they gather like an audience.' },
+      { v: 'at_fountain', s: 'Fountain, King’s Cross', c: 'An attraction objective guides pedestrians toward the fountain.' } ] },
+  ]);
 
-  // Habitat 3.0 episodes: benchmark humanoids on the left, Ctrl-CWM with a robot-centred objective on the right
+  // robot-reactive crowd control: Habitat 3.0 episodes and the CARLA renders
   player('#p2', [
-    { id: 'avoid', name: 'Avoidance', note: 'yield to the robot', l: 'Without control · Habitat humanoids', r: 'With control · Ctrl-CWM, avoidance objective', scenes: [
-      { v: 'hb_hallway', s: 'Yielding in a hallway', c: 'Under avoidance, the pedestrians move aside and the robot reaches the goal. Without control, the episode ends in a collision with a pedestrian.', src: HAB },
-      { v: 'hb_bedroom', s: 'Yielding in a bedroom', c: 'Under avoidance, the pedestrian clears the way for the robot.', src: HAB },
-      { v: 'hb_corridor', s: 'Yielding in a corridor', c: 'Under avoidance, the pedestrian moves aside, clearing the robot’s path.', src: HAB } ] },
-    { id: 'attract', name: 'Attraction', note: 'approach the robot', l: 'Without control · Habitat humanoids', r: 'With control · Ctrl-CWM, attraction objective', scenes: [
-      { v: 'hb_bathdoor', s: 'Blocking at a bathroom door', c: 'Under attraction, a pedestrian approaches the robot and blocks its path.', src: HAB },
-      { v: 'hb_beddoor', s: 'Blocking at a bedroom door', c: 'Attraction creates a different navigation condition without modifying the robot policy: the robot that reached the goal before is now blocked at the door.', src: HAB } ] },
-  ], 'n', 'n');
-
-  // wheeled robot in CARLA: both sides are Ctrl-CWM, the right side with a robot-centred avoidance objective
-  player('#p3', [
-    { id: 'all', name: 'All', l: 'Without control · no user objective', r: 'With control · avoidance objective', scenes: [
-      { v: 'rb_zara_fixed', s: 'Fixed robot path, ZARA1', c: 'Pedestrians yield to the moving robot. The robot follows the same path on both sides. Red in the top view: a pedestrian came closer than 0.6 m to the robot; shaded: the avoidance zone.', src: CARLA },
-      { v: 'rb_real_fixed', s: 'Fixed robot path, real-world scene', c: 'The same protocol in a crowd generated for a real-world scene. Pedestrians yield to the moving robot and keep a larger distance under the avoidance objective.', src: 'Rendered in CARLA.' },
-      { v: 'rb_zara_policy', s: 'Learned navigation policy, ZARA1', c: 'The robot navigates with a learned policy, used on both sides; the thick line is the robot path. Under avoidance the crowd keeps clear, and the policy no longer has to cut through pedestrians.', src: CARLA } ] },
-  ], 'n', 'rb');
-
-  // earlier demonstration clips: 32:9 side-by-side renders
-  player('#p4', [
-    { id: 'avoid', name: 'Avoidance', note: 'static obstacles', l: 'Without control · CrowdES', r: 'With control · Ctrl-CWM', scenes: [
-      { v: 'av_tree', d: 'd', s: 'Falling tree, Dongdaemun', c: 'A tree falls in front of Heunginjimun while the crowd is moving; pedestrians move around the newly introduced obstacle.', src: KH },
-      { v: 'av_barrier', d: 'd', s: 'Construction barriers', c: 'Pedestrians are steered away from the area enclosed by construction barriers.', src: KH },
-      { v: 'av_plaza', d: 'd', s: 'Barriers in an open plaza', c: 'A barrier ring in the plaza in front of Tokyo Station; pedestrians keep out of the enclosed area.', src: PL } ] },
-    { id: 'attract', name: 'Attraction', note: 'gathering points', l: 'Without control · CrowdES', r: 'With control · Ctrl-CWM', scenes: [
-      { v: 'at_courtyard', d: 'd', s: 'Courtyard fountain', c: 'A fountain in front of Seokjojeon, Deoksugung, acts as the gathering point.', src: KH },
-      { v: 'at_kiosk', d: 'd', s: 'Kiosk, Dongdaemun', l: 'Without control', c: 'A kiosk in front of Heunginjimun is the target. With the objective, pedestrians turn toward it and gather around the stall.', src: KH } ] },
-    { id: 'event', name: 'Mid-scene events', note: 'same model, objective added', l: 'Without control', r: 'With control · Ctrl-CWM', scenes: [
-      { v: 'event_crash', d: 'v', s: 'Collision, Shibuya', c: 'Two cars collide at the crossing while the crowd is moving. Afterwards the uncontrolled pedestrians walk through the wrecked cars, while the controlled ones step around them.', src: PL },
-      { v: 'ev_ddm', d: 'v', s: 'Police car hits a truck, Dongdaemun', c: 'A police car runs into a truck on the square in front of Heunginjimun. Without the objective people walk into the wreck; with it they keep clear of both vehicles.', src: KH },
-      { v: 'ev_nyc', d: 'v', s: 'Car stops, New York', c: 'An SUV pulls onto a busy crosswalk and stops. The objective is added the moment it stops: without it pedestrians walk straight through the car, with it they go around the front and back.', src: '© OpenStreetMap contributors (ODbL).' },
-      { v: 'ev_tokyo', d: 'v', s: 'Tree falls, Tokyo Station', c: 'A tree comes down across the station plaza while two groups of commuters are crossing. Without the objective they walk over the trunk; with it they go around its ends.', src: PL },
-      { v: 'ev_cdg', d: 'v', s: 'Police car, Changdeokgung', c: 'A police car cuts across the busy square in front of Donhwamun gate and stops. Without the objective people walk through it; with it they go around both sides.', src: KH } ] },
-  ], 'v', '');
-
-  // keep the two views of the same rollout in step
-  const a = $('#povA'), b = $('#povB');
-  const sync = () => { if (Math.abs(a.currentTime - b.currentTime) > 0.15) b.currentTime = a.currentTime; };
-  a.addEventListener('timeupdate', sync);
-  a.addEventListener('play', () => { sync(); b.play().catch(() => {}); });
-  a.addEventListener('pause', () => b.pause());
-  $('#povRestart').addEventListener('click', () => { a.currentTime = 0; b.currentTime = 0; a.play().catch(() => {}); b.play().catch(() => {}); });
+    { id: 'avoid', name: 'Habitat · avoidance', note: 'yield to the robot', l: 'Without control · Habitat humanoids', r: 'With control · Ctrl-CWM, avoidance objective', scenes: [
+      { v: 'hb_hallway', s: 'Yielding in a hallway', c: 'Under avoidance, the pedestrians move aside and the robot reaches the goal; without control, the episode ends in a collision.' },
+      { v: 'hb_bedroom', s: 'Yielding in a bedroom', c: 'Under avoidance, the pedestrian clears the way for the robot.' },
+      { v: 'hb_corridor', s: 'Yielding in a corridor', c: 'Under avoidance, the pedestrian moves aside, clearing the robot’s path.' } ] },
+    { id: 'attract', name: 'Habitat · attraction', note: 'approach the robot', l: 'Without control · Habitat humanoids', r: 'With control · Ctrl-CWM, attraction objective', scenes: [
+      { v: 'hb_bathdoor', s: 'Blocking at a bathroom door', c: 'Under attraction, a pedestrian approaches the robot and blocks its path.' },
+      { v: 'hb_beddoor', s: 'Blocking at a bedroom door', c: 'Attraction creates a different navigation condition without modifying the robot policy.' } ] },
+    { id: 'carla', name: 'CARLA · wheeled robot', note: 'same robot motion on both sides', cls: 'rb', l: 'Without control · no user objective', r: 'With control · avoidance objective', scenes: [
+      { v: 'rb_zara_fixed', s: 'Fixed robot path, ZARA1', c: 'Pedestrians yield to the moving robot. The top view shows the generated trajectories and the closest approach; red: closer than 0.6 m.' },
+      { v: 'rb_real_fixed', s: 'Fixed robot path, real-world scene', c: 'The same protocol in a crowd generated for a real-world scene.' },
+      { v: 'rb_zara_policy', s: 'Learned navigation policy, ZARA1', c: 'The robot navigates with a learned policy, used on both sides; the thick line is the robot path.' } ] },
+  ]);
 
   // pause the looping clips while the full video plays
   const full = $('#full');
