@@ -1,4 +1,4 @@
-<h2 align="center">Controllable Crowd Generation<br>through World-Model Planning</h2>
+<h2 align="center">Controllable Crowd Generation through World-Model Planning</h2>
 
 <p align="center">
   <a href="https://jungyu0413.github.io/"><strong>JunGyu Lee</strong></a><sup>1</sup>
