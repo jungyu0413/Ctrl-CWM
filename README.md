@@ -10,12 +10,13 @@
   <a href="https://scholar.google.com/citations?user=Ei00xroAAAAJ&hl=ko"><strong>Hae-Gon Jeon</strong></a><sup>1,*</sup>
   <br>
   <sup>1</sup>Yonsei University &nbsp;&nbsp; <sup>2</sup>GIST &nbsp;&nbsp; <sup>*</sup>Corresponding author
+  <br>
+  arXiv preprint · 2026
 </p>
 
 <p align="center">
   <a href="https://jungyu0413.github.io/Ctrl-CWM/"><strong><code>Project Page</code></strong></a>
   <a href="https://arxiv.org/abs/2610.09438"><strong><code>arXiv</code></strong></a>
-  <a href="https://github.com/jungyu0413/Ctrl-CWM"><strong><code>Source Code</code></strong></a>
   <a href="https://jungyu0413.github.io/Ctrl-CWM/#video"><strong><code>Video</code></strong></a>
   <a href="#-citation"><strong><code>Citation</code></strong></a>
 </p>
@@ -257,7 +258,7 @@ If you find this code useful, please cite our paper:
 This code is released under the [MIT](LICENSE) license, matching
 [CrowdES](https://github.com/InhwanBae/Crowd-Behavior-Generation), on which our generation and evaluation build.
 
-## 🙏 Acknowledgement
+## 🙏 Acknowledgements
 
 Our generation and evaluation build on [CrowdES](https://github.com/InhwanBae/Crowd-Behavior-Generation). Scenes on
 the project page use Google Photorealistic 3D Tiles, Project PLATEAU (MLIT Japan), Korea Heritage Service models,
