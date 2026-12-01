@@ -158,7 +158,7 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
       <video id="hero" src="n/rb_zara_policy.mp4" poster="n/rb_zara_policy.jpg" autoplay muted loop playsinline preload="metadata"></video>
       <span class="tag l">Without control<i> · no user objective</i></span><span class="tag r">With control<i> · avoidance objective</i></span>
     </div>
-    <p class="cap"><b>A robot navigates a ZARA crowd with a learned policy.</b> Same policy and rollout on both sides; the right side adds a robot-centred avoidance objective at run time, so the crowd keeps clear and the robot no longer has to cut through pedestrians. Thick line in the top view: robot path; red: closer than 0.6 m.</p>
+    <p class="cap"><b>A robot crosses a ZARA pedestrian stream with a learned policy.</b> Same policy and waypoints on both sides; the right side adds a robot-centred avoidance objective at run time, so pedestrians keep about 1.1 m from the robot instead of coming within 0.49 m. Top view: thick line, robot path; circles, waypoints; red, closer than 0.6 m.</p>
   </div>
 
   <section id="abstract">
@@ -289,7 +289,7 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
       <div class="vbox">
         <video id="full" src="n/demo.mp4" poster="n/demo.jpg" controls playsinline preload="none"></video>
       </div>
-      <p class="cap"><b>2 min 41 s.</b> Avoidance, attraction, robot-reactive crowd control in Habitat 3.0, and robot navigation through generated crowds in CARLA. Ctrl-CWM generates trajectories only; characters, walking animations and body poses are not part of this work.</p>
+      <p class="cap"><b>2 min 43 s.</b> Avoidance, attraction, robot-reactive crowd control in Habitat 3.0, and robot navigation through generated crowds in CARLA. Ctrl-CWM generates trajectories only; characters, walking animations and body poses are not part of this work.</p>
     </div>
   </section>
 
@@ -377,7 +377,7 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.88rem; bord
     { id: 'carla', name: 'CARLA · wheeled robot', note: 'same robot motion on both sides', cls: 'rb', l: 'Without control · no user objective', r: 'With control · avoidance objective', scenes: [
       { v: 'rb_zara_fixed', s: 'Fixed robot path, ZARA1', c: 'Pedestrians yield to the moving robot. The top view shows the generated trajectories and the closest approach; red: closer than 0.6 m.' },
       { v: 'rb_real_fixed', s: 'Fixed robot path, real-world scene', c: 'The same protocol in a crowd generated for a real-world scene.' },
-      { v: 'rb_zara_policy', s: 'Learned navigation policy, ZARA1', c: 'The robot navigates with a learned policy, used on both sides; the thick line is the robot path.' } ] },
+      { v: 'rb_zara_policy', s: 'Learned navigation policy, ZARA1', c: 'The robot follows waypoints through the middle of the pedestrian stream with a learned policy; policy and waypoints are the same on both sides, and the thick line is the robot path.' } ] },
   ]);
 
   // pause the looping clips while the full video plays
